@@ -1,0 +1,2 @@
+# Plain dark background; SolidCraft itself is started by supervisord.
+xsetroot -solid '#202428' &

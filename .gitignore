@@ -1,0 +1,8 @@
+data/*
+!data/.gitkeep
+config/
+state/
+.env
+.~*.lock
+.aide.yaml
+.claude/settings.local.json

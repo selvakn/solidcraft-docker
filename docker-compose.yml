@@ -1,0 +1,34 @@
+services:
+  solidcraft:
+    container_name: solidcraft
+    build:
+      context: .
+      args:
+        SOLIDCRAFT_VERSION: ${SOLIDCRAFT_VERSION:-0.53.0}
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+    image: solidcraft-vnc:${SOLIDCRAFT_VERSION:-0.53.0}
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      VNC_GEOMETRY: ${VNC_GEOMETRY:-1920x1080}
+      XDG_RUNTIME_DIR: /tmp/runtime-cad
+      # auto | hardware | software | cpu
+      SOLIDCRAFT_GPU: ${SOLIDCRAFT_GPU:-auto}
+    ports:
+      - "127.0.0.1:5900:5900"   # native VNC client
+      - "127.0.0.1:6080:6080"   # noVNC: http://localhost:6080/
+    volumes:
+      - ./data:/home/cad/designs                 # your designs (persisted on host)
+      - ./config:/home/cad/.config/solidcraft    # app preferences
+      - ./state:/home/cad/.local/share/solidcraft  # recovery copies, recent files, logs
+    shm_size: 1g
+    restart: unless-stopped
+    # Optional: use the host GPU (AMD/Intel via Mesa) instead of software rendering.
+    # Uncomment, and set SOLIDCRAFT_GPU=hardware in .env.
+    # devices:
+    #   - /dev/dri:/dev/dri
+    # group_add:
+    #   - video
+    #   - "${RENDER_GID:-render}"

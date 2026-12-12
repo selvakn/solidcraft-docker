@@ -1,0 +1,4 @@
+#!/bin/sh
+# Run solidcraft-cli inside the container, in /home/cad/designs (= ./data on the host).
+if [ -t 0 ] && [ -t 1 ]; then TTY=-it; else TTY=-i; fi
+exec docker exec $TTY -u cad -w /home/cad/designs solidcraft solidcraft-cli "$@"

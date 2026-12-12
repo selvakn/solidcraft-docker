@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "solidcraft": {
+      "command": "docker",
+      "args": [
+        "exec", "-i", "-u", "cad", "-w", "/home/cad/designs", "solidcraft",
+        "solidcraft-cli", "mcp",
+        "--connect", "127.0.0.1:7878",
+        "--allow-path", "/home/cad/designs"
+      ]
+    }
+  }
+}
