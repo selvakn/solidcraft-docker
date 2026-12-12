@@ -75,16 +75,18 @@ screenshot: ## Save a screenshot of the VNC desktop to ./data/screenshot.png
 	@echo "saved data/screenshot.png"
 
 # Print export: rebuild a saved design headless and write 3MF + STL next to it in ./data.
-#   make export                                   -> data/clip_box.3mf, data/clip_box.stl
-#   make export DESIGN=cube                       -> data/cube.3mf, data/cube.stl
-#   make export PARAMS="gland_z=30 clr=0.3"       -> override parameters for this export only (the .sc is untouched)
-DESIGN ?= clip_box
+# Reads data/$(DESIGN).json (plain-text save, git friendly), or data/$(DESIGN).sc if there is no .json.
+#   make export                                   -> data/16_A_socket_box.3mf, .stl
+#   make export DESIGN=other                      -> data/other.3mf, .stl
+#   make export PARAMS="gland_z=30 clr=0.3"       -> override parameters for this export only (the design is untouched)
+DESIGN ?= 16_A_socket_box
 FORMATS ?= 3mf stl
 QUALITY ?= fine
 PARAMS ?=
-export: ## Export data/$(DESIGN).sc for 3D printing (3MF + STL in ./data)
-	@test -f data/$(DESIGN).sc || { echo "data/$(DESIGN).sc not found"; exit 1; }
-	$(EXEC) solidcraft-cli run --in $(DESIGN).sc --quiet --quality $(QUALITY) \
+DESIGN_FILE = $(firstword $(wildcard data/$(DESIGN).json data/$(DESIGN).sc))
+export: ## Export data/$(DESIGN).json|.sc for 3D printing (3MF + STL in ./data)
+	@test -n "$(DESIGN_FILE)" || { echo "no data/$(DESIGN).json or data/$(DESIGN).sc"; exit 1; }
+	$(EXEC) solidcraft-cli run --in $(notdir $(DESIGN_FILE)) --quiet --quality $(QUALITY) \
 		$(foreach p,$(PARAMS),--param $(p)) \
 		$(foreach f,$(FORMATS),--out $(DESIGN).$(f))
 	@ls -l $(foreach f,$(FORMATS),data/$(DESIGN).$(f))

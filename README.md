@@ -26,7 +26,7 @@ Edit `.env` to set `VNC_PASSWORD`, the resolution or the version, then `make reb
 | `version` / `gpu` | Installed SolidCraft version / the renderer in use |
 | `mcp-test` | Check that the `.mcp.json` server connects to the running app |
 | `screenshot` | Save the VNC desktop to `data/screenshot.png` |
-| `export` | Rebuild `data/$(DESIGN).sc` headless and write `data/$(DESIGN).3mf` + `.stl` for printing (`DESIGN=clip_box`, `FORMATS="3mf stl"`, `QUALITY=fine`, `PARAMS="gland_z=30 clr=0.3"` to override parameters for that export only) |
+| `export` | Rebuild `data/$(DESIGN).json` (or `.sc`) headless and write `data/$(DESIGN).3mf` + `.stl` for printing (`DESIGN=16_A_socket_box`, `FORMATS="3mf stl"`, `QUALITY=fine`, `PARAMS="gland_z=30 clr=0.3"` to override parameters for that export only) |
 | `clean` | Remove the container and image (keeps `data/`, `config/`, `state/`) |
 
 | What | Where |
